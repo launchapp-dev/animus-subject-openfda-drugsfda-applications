@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openfda-drugsfda-applications"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "openFDA Drugs@FDA applications subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openfda-drugsfda-applications"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openfda.drugsfda_application/list",
+  "openfda.drugsfda_application/get",
+  "openfda.drugsfda_application/schema",
+  "health/check",
+]
+subject_kinds = ["openfda.drugsfda_application"]
+
+[[env]]
+key = "OPENFDA_DRUGSFDA_SEARCH"
+description = "Optional openFDA Drugs@FDA search expression. Defaults to openfda.brand_name:Advil."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUGSFDA_DRUG"
+description = "Optional local drug-name filter applied after fetch."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUGSFDA_SPONSOR"
+description = "Optional local sponsor-name filter applied after fetch."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUGSFDA_APPLICATION_TYPE"
+description = "Optional local application-type filter such as NDA, ANDA, or BLA."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUGSFDA_API_URL"
+description = "Optional openFDA API base URL. Defaults to https://api.fda.gov."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUGSFDA_LOCAL_QUERY"
+description = "Optional local text query applied to Drugs@FDA records after fetch."
+required = false
+
+[[env]]
+key = "OPENFDA_DRUGSFDA_LIMIT"
+description = "Optional maximum record count from 1 to 1000. Defaults to 50."
+required = false
